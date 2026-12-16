@@ -45,14 +45,15 @@ def load_api_key() -> str:
 
 
 def generate_one(key: str, model: str, prompt: str, max_retries: int = 3):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+    # A chave vai no cabeçalho x-goog-api-key, nunca na URL (URL aparece em log, proxy e mensagem de erro).
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseModalities": ["IMAGE"]},
     }).encode()
     for attempt in range(1, max_retries + 1):
         try:
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
             with urllib.request.urlopen(req, timeout=90) as resp:
                 data = json.loads(resp.read().decode())
             u = data.get("usageMetadata", {})
