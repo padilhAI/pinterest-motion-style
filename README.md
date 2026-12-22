@@ -1,8 +1,14 @@
-# pinterest-motion-style
+<h1><img src="docs/banner.png" alt="pinterest-motion-style: editorial 60fps motion design, measured frame by frame. An agent skill and toolkit for Remotion and After Effects."></h1>
 
 A reusable AI agent skill and local motion-engineering toolkit for creating **60fps editorial motion design videos** (Remotion & After Effects) — combining reverse-engineered visual grammar, OpenCV optical-flow auditing, local neural rotoscoping, zero-cost archival sourcing, and Studio AI cutout generation.
 
 Built by **[Paulo Padilha (`@padilhAI`)](https://github.com/padilhAI)**.
+
+---
+
+## How it works
+
+![Six phases: script, source assets, cut out, preview, render and self-audit, with quality gates after the cutouts, the preview and the final render.](docs/how-it-works.png)
 
 ---
 
